@@ -252,15 +252,7 @@
           const d = cfg.design || {};
           audioCfg = { ...audioCfg, ...(cfg.audio || {}) };
           const bgId = resolveBg(card, d, cfg.backgrounds);
-          const bgTxtName = bgId.replace(/.[^.]+$/, '.data.txt');
-          let bgUrl = './backgrounds/' + encodeURIComponent(bgId);
-          try {
-            const bgRes = await fetch('./backgrounds/' + encodeURIComponent(bgTxtName));
-            if (bgRes.ok) {
-              const txt = (await bgRes.text()).trim();
-              if (txt.startsWith('data:image/')) bgUrl = txt;
-            }
-          } catch {}
+          const bgUrl = './backgrounds/' + encodeURIComponent(bgId);
 
           document.title = '🪷 오늘의 법문 · ' + card.source;
           el.bgLayer.style.backgroundImage = 'url("' + bgUrl + '")';
